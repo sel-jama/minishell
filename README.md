@@ -1,28 +1,20 @@
 # Minishell
 
-> C · POSIX processes · GNU Readline
-
-A small interactive shell for the 42 curriculum. It turns command lines into executable commands while handling quotes, environment expansion, pipes, and redirections.
-
-![Inside a pipeline. Expansion resolves the argument. The pipe joins two commands.](docs/project-diagram.svg)
-
-## From input to execution
-
-| Stage | Code |
-| --- | --- |
-| Tokenization, syntax, quotes, expansion, and redirections | [`parse/`](parse/) |
-| Process execution and pipes | [`execution/execute/`](execution/execute/) |
-| Shell built-ins | [`execution/builts/`](execution/builts/) |
-
-Built-ins include `echo`, `cd`, `pwd`, `export`, `unset`, `env`, and `exit`. The parser also handles here-documents.
-
-## Build and try it
-
-Install Make, a C compiler, and GNU Readline development files on a Unix-like system. The [Makefile](Makefile) has a machine-specific Readline search path. Adjust it and the compiler’s header search path as needed for your installation.
-
-~~~bash
-make
-./minishell
+~~~sh
+export GREETING=hello
+echo "$GREETING" | wc -c
 ~~~
 
-At the shell prompt, try `echo "$HOME" | wc -c` to exercise both expansion and a pipeline.
+The second command sends six bytes to `wc`: five letters and the newline produced by `echo`. This exercises variable expansion, double-quote handling, a built-in, a pipe, and an external command in a single line.
+
+### Where that line goes
+
+1. [Tokenization](parse/tokenise.c) and [quote handling](parse/quotes.c) process the command line.
+2. [Expansion](parse/expansion.c) resolves environment variables.
+3. [Execution](execution/execute/) connects the pipeline. [Built-ins](execution/builts/) handle commands including `echo`, `cd`, `pwd`, `export`, `unset`, `env`, and `exit`.
+
+The shell also supports redirections and here-documents.
+
+### Start a session
+
+Install GNU Readline, Make, and a C compiler. Check the machine-specific Readline path in the [Makefile](Makefile) and adjust library and header paths for your system. Run `make`, then `./minishell`.
