@@ -4,6 +4,8 @@
 
 A small interactive shell for the 42 curriculum. It turns command lines into executable commands while handling quotes, environment expansion, pipes, and redirections.
 
+![Inside a pipeline. Expansion resolves the argument. The pipe joins two commands.](docs/project-diagram.svg)
+
 ## From input to execution
 
 | Stage | Code |
